@@ -1,0 +1,8 @@
+const FIREBASE_CONFIG = {
+  apiKey: 'AIzaSyCBaLuXLJiAjHo-FQRJUPO_j3bk8hVngGc',
+  authDomain: 'coletasvendas-4f025.firebaseapp.com',
+  projectId: 'coletasvendas-4f025',
+  storageBucket: 'coletasvendas-4f025.firebasestorage.app',
+  messagingSenderId: '62928244375',
+  appId: '1:62928244375:web:5cec6220a900cb9831a3d2'
+};
