@@ -6,13 +6,13 @@
 <title>Tia Tay Coleta | Clínicas</title>
 <link rel="icon" href="icon-192.png">
 <meta name="theme-color" content="#221733">
-<link rel="manifest" href="manifest.json?v=20">
+<link rel="manifest" href="manifest.json?v=21">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Tia Tay">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20">
+<link rel="stylesheet" href="style.css?v=21">
 </head>
 <body>
 <header><span class="brand"><span class="logo sm" role="img" aria-label="Logo Tia Tay"></span><b>Tia Tay Coleta</b></span><span class="header-actions"><span id="st" role="status"></span> <button class="btn header-install" type="button" data-install aria-label="Instalar aplicativo">Instalar</button> <button class="avbtn" id="me" data-a="nav" data-v="per" aria-label="Meu perfil" hidden></button> <button class="btn" id="out" data-a="out" hidden>Sair</button></span></header>
@@ -21,6 +21,7 @@
 <button data-a="nav" data-v="pac" data-r="af">Pacientes</button>
 <button data-a="nav" data-v="ses" data-r="af">Sessão</button>
 <button data-a="nav" data-v="gra" data-r="af">Gráficos</button>
+<button data-a="nav" data-v="assessments">Avaliações</button>
 <button data-a="nav" data-v="rel" data-r="af">Relatórios</button>
 <button data-a="nav" data-v="cal" data-r="afps">Agenda</button>
 <button data-a="nav" data-v="avi" data-r="afps">Avisos</button>
@@ -44,12 +45,13 @@
   <a id="install-https" class="lnk" hidden>Abrir endereço seguro</a>
   <form method="dialog"><button class="btn pr">Fechar</button></form>
 </dialog>
-<script src="install.js?v=20"></script>
+<script src="install.js?v=21"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="firebase-config.js"></script>
-<script src="commercial.js?v=20"></script>
-<script src="App.js?v=20"></script>
+<script src="commercial.js?v=21"></script>
+<script src="assessments.js?v=21"></script>
+<script src="App.js?v=21"></script>
 </body>
 </html>

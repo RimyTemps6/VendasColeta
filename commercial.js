@@ -30,6 +30,7 @@ const icons = {
   pac:'M6 4h12v16H6z M9 8h6 M9 12h6 M9 16h4',
   ses:'M4 12h4l3-7 4 14 2-7h3', gra:'M4 4v16h16 M8 16v-4 M12 16V8 M16 16v-6',
   rel:'M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6 M9 16h6',
+  assessments:'M8 5H5v16h14V5h-3 M8 3h8v5H8z M8 13l2 2 4-4 M8 18h8',
   avi:'M4 11v5h4l9 4V6l-9 5z M8 16l2 5 M20 10v6',
   cha:'M4 4h16v12H9l-5 4z M8 9h8 M8 12h5',
   pto:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M12 7v5l4 2',

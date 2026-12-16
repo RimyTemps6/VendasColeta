@@ -1,7 +1,7 @@
-const CACHE='tiatay-comercial-v20';
+const CACHE='tiatay-comercial-v21';
 const ROOT=new URL(self.registration.scope);
-const FILES=['./','./index.html','./style.css?v=20','./App.js?v=20','./install.js?v=20',
- './commercial.js?v=20','./firebase-config.js','./manifest.json?v=20','./logo.jpg','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
+const FILES=['./','./index.html','./style.css?v=21','./App.js?v=21','./install.js?v=21',
+ './commercial.js?v=21','./assessments.js?v=21','./firebase-config.js','./manifest.json?v=21','./logo.jpg','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
 const ASSETS=new Set(FILES.map(path=>new URL(path,ROOT).href));
 
 self.addEventListener('install',event=>{

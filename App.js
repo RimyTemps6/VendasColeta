@@ -121,6 +121,7 @@ function startShared(){
  if(r==='a'||r==='f'){const rc=fs.collection('reports');UNS.push((r==='a'?rc:rc.where('k','==',user.k)).onSnapshot(s=>{REPS=s.docs.map(d=>({...d.data(),id:d.id}));after()},e=>console.warn('reports',e.code)))}
 }
 function stopAll(){
+ resetAssessments();
  patientDraft=null;programFolder=null;dashboardFrom='';dashboardTo='';
  UNS.splice(0).forEach(f=>{try{f()}catch(e){}});
  [LS,CACHE,LAST,SESSION_DATA].forEach(o=>Object.keys(o).forEach(k=>delete o[k]));
@@ -1155,7 +1156,7 @@ function vPto(){
  }
  return `<h2>Ponto</h2><p class="mu">Registros de ponto das secretárias. Só a secretária marca o ponto; aqui você acompanha e corrige se precisar.</p>${rows||'<p class="mu">Nenhum registro ainda.</p>'}`;
 }
-const ALLOW={s:['inicio','cal','avi','cha','pto','per'],a:['inicio','guests','pac','ses','gra','rel','cal','dad','eq','avi','cha','raf','pnl','pto','per','dash'],f:['inicio','pac','ses','gra','rel','cal','dad','avi','cha','per'],p:['inicio','cal','avi','cha','per']};
+const ALLOW={s:['inicio','cal','avi','cha','pto','per'],a:['inicio','guests','pac','ses','gra','assessments','rel','cal','dad','eq','avi','cha','raf','pnl','pto','per','dash'],f:['inicio','pac','ses','gra','rel','cal','dad','avi','cha','per'],p:['inicio','cal','avi','cha','per']};
 const pagesFor=u=>roleOf(u)==='v'?u.areas:ALLOW[roleOf(u)];
 function render(){
  const ri=$('#rin'),keepR=ri?ri.value:'',focR=!!ri&&document.activeElement===ri;
@@ -1166,9 +1167,9 @@ function render(){
  document.body.dataset.view=user?view:'login';
  $('nav').hidden=!user;$('#out').hidden=!user;$('#me').hidden=!user||r==='v';
  if(user)$('#me').innerHTML=av(user.k,user.name);
- const bar=((r==='a'&&!['inicio','guests','eq','avi','cha','per','raf','pnl','pto','dash'].includes(view)&&!(view==='rel'&&ed))||(r==='s'&&view==='cal'))?`<div class="vbar"><label for="vs">Ver dados de</label><select id="vs">${(r==='s'?U.filter(u=>u.role==='func'):staff()).map(u=>`<option value="${u.k}" ${u.k===vk?'selected':''}>${esc(u.name)}</option>`).join('')}</select></div>`:'';
+ const bar=((r==='a'&&!['inicio','guests','assessments','eq','avi','cha','per','raf','pnl','pto','dash'].includes(view)&&!(view==='rel'&&ed))||(r==='s'&&view==='cal'))?`<div class="vbar"><label for="vs">Ver dados de</label><select id="vs">${(r==='s'?U.filter(u=>u.role==='func'):staff()).map(u=>`<option value="${u.k}" ${u.k===vk?'selected':''}>${esc(u.name)}</option>`).join('')}</select></div>`:'';
  const openHistory=(view==='ses'||view==='pnl')?new Set([...document.querySelectorAll('details[data-history][open]')].map(el=>el.dataset.history)):null;
- $('#main').innerHTML=user?r==='v'?vGuest():bar+({inicio:vHome,guests:vVisitors,pac:vPac,ses:vSes,gra:vGra,cal:r==='p'?vAgPai:vCal,dad:vDad,dash:vDashboard,rel:vRel,raf:vRaf,pnl:vPnl,pto:vPto,eq:vEq,avi:vAvi,cha:vCha,per:vPer})[view]():vAuth();
+ $('#main').innerHTML=user?r==='v'?vGuest():bar+({inicio:vHome,guests:vVisitors,assessments:vAssessments,pac:vPac,ses:vSes,gra:vGra,cal:r==='p'?vAgPai:vCal,dad:vDad,dash:vDashboard,rel:vRel,raf:vRaf,pnl:vPnl,pto:vPto,eq:vEq,avi:vAvi,cha:vCha,per:vPer})[view]():vAuth();
  if(user&&view==='pac'&&!cur)filterPatients();
  if(openHistory?.size)document.querySelectorAll('details[data-history]').forEach(el=>{el.open=openHistory.has(el.dataset.history)});
  document.querySelectorAll('nav button').forEach(b=>{
